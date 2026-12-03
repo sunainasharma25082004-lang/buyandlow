@@ -145,7 +145,6 @@ export const hi: TranslationTree = {
     recentlyViewed: "हाल में देखे गए",
     couponBanner: "BUYLOW10 कोड से 10% छूट",
     featureLowest: "सबसे कम\nकीमत",
-    featureOriginal: "100%\nओरिजिनल",
     featureDelivery: "तेज़ और मुफ़्त\nडिलीवरी",
     featureReturns: "आसान\nरिटर्न",
     featureSupport: "24x7\nसपोर्ट",
@@ -255,7 +254,7 @@ export const hi: TranslationTree = {
     browse: "श्रेणी के अनुसार ब्राउज़ करें",
     noProducts: "इस श्रेणी में अभी कोई उत्पाद नहीं",
     allCategories: "श्रेणी अनुसार खरीदारी करें",
-    browseAdmin: "किफ़ायती दामों पर बेहतरीन कलेक्शन देखें",
+    browseAdmin: "सभी प्रोडक्ट श्रेणियाँ देखें",
     loadingCategories: "श्रेणियाँ लोड हो रही हैं...",
     noCategoriesYet: "अभी कोई श्रेणी नहीं",
     loadError:
@@ -408,7 +407,7 @@ export const hi: TranslationTree = {
         "डिलीवरी के 7 दिनों में, बिना इस्तेमाल और मूल पैकेजिंग में रिटर्न मांग सकते हैं। ऑर्डर ID के साथ सपोर्ट से संपर्क करें।",
       paymentMethodsQ: "कौन से भुगतान तरीके स्वीकार हैं?",
       paymentMethodsA:
-        "Razorpay से UPI, डेबिट/क्रेडिट कार्ड, नेटबैंकिंग और वॉलेट से 100% सुरक्षित ऑनलाइन भुगतान।",
+        "Razorpay से UPI, डेबिट/क्रेडिट कार्ड, नेटबैंकिंग और वॉलेट से सुरक्षित ऑनलाइन भुगतान। कैश ऑन डिलीवरी उपलब्ध नहीं है।",
       cancelOrderQ: "क्या ऑर्डर रद्द कर सकते हैं?",
       cancelOrderA:
         "हाँ, शिप होने से पहले। मेरे ऑर्डर में जाएं और Cancel विकल्प टैप करें (यदि उपलब्ध)।",

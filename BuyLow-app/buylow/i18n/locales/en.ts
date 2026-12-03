@@ -145,7 +145,6 @@ export const en: TranslationTree = {
     recentlyViewed: "Recently Viewed",
     couponBanner: "Use code BUYLOW10 for 10% off",
     featureLowest: "Lowest\nPrices",
-    featureOriginal: "100%\nOriginal",
     featureDelivery: "Fast & Free\nDelivery",
     featureReturns: "Easy\nReturns",
     featureSupport: "24x7\nSupport",

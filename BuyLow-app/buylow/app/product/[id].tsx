@@ -549,14 +549,6 @@ export default function ProductDetailScreen() {
 
             <View style={styles.trustItem}>
               <View style={styles.trustIconWrap}>
-                <Feather name="rotate-ccw" size={18} color={Colors.primary} />
-              </View>
-              <Text style={styles.trustTitle}>7 Days Return</Text>
-              <Text style={styles.trustSubtitle}>Hassle-Free</Text>
-            </View>
-
-            <View style={styles.trustItem}>
-              <View style={styles.trustIconWrap}>
                 <Feather name="dollar-sign" size={18} color={Colors.primary} />
               </View>
               <Text style={styles.trustTitle}>Secure Payment</Text>

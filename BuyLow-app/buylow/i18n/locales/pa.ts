@@ -144,7 +144,6 @@ export const pa: TranslationTree = {
     recentlyViewed: "ਹਾਲ ਵਿੱਚ ਵੇਖੇ",
     couponBanner: "BUYLOW10 ਕੋਡ ਨਾਲ 10% ਛੂਟ",
     featureLowest: "ਸਭ ਤੋਂ ਘੱਟ\nਕੀਮਤ",
-    featureOriginal: "100%\nਅਸਲੀ",
     featureDelivery: "ਤੇਜ਼ ਅਤੇ ਮੁਫ਼ਤ\nਡਿਲੀਵਰੀ",
     featureReturns: "ਆਸਾਨ\nਰਿਟਰਨ",
     featureSupport: "24x7\nਸਪੋਰਟ",
@@ -254,7 +253,7 @@ export const pa: TranslationTree = {
     browse: "ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
     noProducts: "ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਹਾਲੇ ਕੋਈ ਉਤਪਾਦ ਨਹੀਂ",
     allCategories: "ਕੈਟੇਗਰੀ ਅਨੁਸਾਰ ਖਰੀਦੋ",
-    browseAdmin: "ਕਿਫਾਇਤੀ ਕੀਮਤਾਂ 'ਤੇ ਸ਼ਾਨਦਾਰ ਕਲੈਕਸ਼ਨ ਵੇਖੋ",
+    browseAdmin: "ਸਾਰੀਆਂ ਪ੍ਰੋਡਕਟ ਸ਼੍ਰੇਣੀਆਂ ਵੇਖੋ",
     loadingCategories: "ਸ਼੍ਰੇਣੀਆਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ...",
     noCategoriesYet: "ਹਾਲੇ ਕੋਈ ਸ਼੍ਰੇਣੀ ਨਹੀਂ",
     loadError:
@@ -407,7 +406,7 @@ export const pa: TranslationTree = {
         "ਡਿਲੀਵਰੀ ਦੇ 7 ਦਿਨਾਂ ਵਿੱਚ, ਬਿਨਾਂ ਵਰਤੋਂ ਅਤੇ ਮੂਲ ਪੈਕੇਜਿੰਗ ਵਿੱਚ ਰਿਟਰਨ ਮੰਗ ਸਕਦੇ ਹੋ। ਆਰਡਰ ID ਨਾਲ ਸਪੋਰਟ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
       paymentMethodsQ: "ਕਿਹੜੇ ਭੁਗਤਾਨ ਤਰੀਕੇ ਸਵੀਕਾਰ ਹਨ?",
       paymentMethodsA:
-        "Razorpay ਰਾਹੀਂ UPI, ਡੈਬਿਟ/ਕ੍ਰੈਡਿਟ ਕਾਰਡ, ਨੈਟਬੈਂਕਿੰਗ ਅਤੇ ਵਾਲਿਟ ਰਾਹੀਂ 100% ਸੁਰੱਖਿਅਤ ਭੁਗਤਾਨ।",
+        "Razorpay ਰਾਹੀਂ UPI, ਡੈਬਿਟ/ਕ੍ਰੈਡਿਟ ਕਾਰਡ, ਨੈਟਬੈਂਕਿੰਗ ਅਤੇ ਵਾਲਿਟ ਰਾਹੀਂ ਸੁਰੱਖਿਅਤ ਭੁਗਤਾਨ। ਕੈਸ਼ ਆਨ ਡਿਲੀਵਰੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
       cancelOrderQ: "ਕੀ ਆਰਡਰ ਰੱਦ ਕਰ ਸਕਦੇ ਹਾਂ?",
       cancelOrderA:
         "ਹਾਂ, ਸ਼ਿਪ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ। ਮੇਰੇ ਆਰਡਰ ਵਿੱਚ ਜਾਓ ਅਤੇ Cancel ਵਿਕਲਪ ਟੈਪ ਕਰੋ (ਜੇ ਉਪਲਬਧ)।",
