@@ -68,6 +68,7 @@ export const en: TranslationTree = {
     loginToWishlist: "Please login to add items to your wishlist.",
     loginToReview: "Please login to rate and review this product.",
     loginToCheckout: "Please login to proceed to checkout",
+    loginToPlaceOrder: "Please login to place your order",
     loginToOrder: "Please login to place your order.",
     nameMin: "Name must be at least 2 characters",
     welcomeTitle: "Welcome to BuyLow!",

@@ -182,11 +182,7 @@ export default function ProductDetailScreen() {
   const handleBuyNow = async () => {
     if (product) {
       await addToCart(product, 1);
-      if (!user) {
-        router.push({ pathname: '/(auth)/login', params: { returnTo: '/checkout' } });
-      } else {
-        router.push('/checkout');
-      }
+      router.push('/checkout');
     }
   };
 

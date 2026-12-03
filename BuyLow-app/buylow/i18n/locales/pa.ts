@@ -68,6 +68,7 @@ export const pa: TranslationTree = {
     loginToWishlist: "ਵਿਸ਼ਲਿਸਟ ਵਿੱਚ ਜੋੜਨ ਲਈ ਲੌਗਇਨ ਕਰੋ।",
     loginToReview: "ਰਿਵਿਊ ਲਿਖਣ ਲਈ ਲੌਗਇਨ ਕਰੋ।",
     loginToCheckout: "ਚੈਕਆਉਟ ਲਈ ਲੌਗਇਨ ਕਰੋ",
+    loginToPlaceOrder: "ਆਰਡਰ ਦੇਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ",
     loginToOrder: "ਆਰਡਰ ਦੇਣ ਲਈ ਲੌਗਇਨ ਕਰੋ।",
     nameMin: "ਨਾਮ ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ",
     welcomeTitle: "BuyLow ਵਿੱਚ ਸਵਾਗਤ!",

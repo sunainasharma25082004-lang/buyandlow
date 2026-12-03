@@ -13,7 +13,7 @@ import {
   ScrollView,
   Dimensions,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { Colors, Shadows, Gradients } from '../../constants/colors';
@@ -99,8 +99,12 @@ export default function RegisterScreen() {
   const { register, loginWithGoogle } = useAuth();
   const { t } = useLanguage();
 
+  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
+
   const goAfterAuth = () => {
-    if (router.canGoBack()) {
+    if (returnTo) {
+      router.replace(decodeURIComponent(returnTo) as any);
+    } else if (router.canGoBack()) {
       router.back();
     } else {
       router.replace('/(tabs)/account');
@@ -142,7 +146,7 @@ export default function RegisterScreen() {
       Alert.alert(
         t('auth.welcomeTitle'),
         t('auth.accountCreated', { name: res.name }),
-        [{ text: t('common.continue'), onPress: () => router.replace('/(tabs)/account') }],
+        [{ text: t('common.continue'), onPress: () => (returnTo ? goAfterAuth() : router.replace('/(tabs)/account')) }],
       );
     } catch (err: any) {
       const message = err?.message || t('auth.registrationFailed');

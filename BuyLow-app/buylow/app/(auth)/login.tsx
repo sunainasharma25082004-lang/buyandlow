@@ -216,12 +216,14 @@ export default function LoginScreen() {
             <View style={styles.footer}>
               <Text style={styles.footerText}>{t('auth.noAccount')} </Text>
               <TouchableOpacity
-                onPress={() =>
-                  router.push({
-                    pathname: '/(auth)/register',
-                    params: returnTo ? { returnTo } : undefined,
-                  })
-                }
+                onPress={() => {
+                  // With returnTo, replace so that after sign-up the user lands back on checkout cleanly.
+                  if (returnTo) {
+                    router.replace({ pathname: '/(auth)/register', params: { returnTo } });
+                  } else {
+                    router.push('/(auth)/register');
+                  }
+                }}
               >
                 <Text style={styles.footerLink}>{t('common.signUp')}</Text>
               </TouchableOpacity>

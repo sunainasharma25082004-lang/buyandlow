@@ -241,6 +241,25 @@ export default function CheckoutScreen() {
     }
   };
 
+  // Guests can browse and fill the cart; placing an order needs login.
+  if (!user) {
+    return (
+      <View style={styles.loginGate}>
+        <Ionicons name="lock-closed-outline" size={44} color={Colors.primary} />
+        <Text style={styles.loginGateText}>{t('auth.loginToPlaceOrder')}</Text>
+        <TouchableOpacity
+          style={styles.loginGateBtn}
+          activeOpacity={0.85}
+          onPress={() =>
+            router.replace({ pathname: '/(auth)/login', params: { returnTo: '/checkout' } })
+          }
+        >
+          <Text style={styles.loginGateBtnText}>{t('common.login')}</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.root}>
       {/* Checkout Steps Header */}
@@ -501,6 +520,31 @@ export default function CheckoutScreen() {
 }
 
 const styles = StyleSheet.create({
+  loginGate: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 32,
+    gap: 16,
+    backgroundColor: Colors.background,
+  },
+  loginGateText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  loginGateBtn: {
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 36,
+    paddingVertical: 12,
+    borderRadius: 10,
+  },
+  loginGateBtnText: {
+    color: Colors.white,
+    fontSize: 15,
+    fontWeight: '800',
+  },
   root: {
     flex: 1,
     backgroundColor: '#F3F6FB',

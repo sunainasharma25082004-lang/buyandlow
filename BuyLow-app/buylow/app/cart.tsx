@@ -1,12 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons, Feather, MaterialIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Shadows, Gradients } from '../constants/colors';
 import { useCart } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { formatINR, getDiscountPercent } from '../services/api';
 import RemoteImage from '../components/RemoteImage';
@@ -43,7 +42,6 @@ function CartHeader({ onBack, itemCount }: { onBack: () => void; itemCount: numb
 export default function CartScreen() {
   const router = useRouter();
   const { cart, removeFromCart, updateQuantity, cartTotal, cartCount } = useCart();
-  const { user } = useAuth();
   const { t } = useLanguage();
   const shipping = getShippingPrice(cartTotal);
   const grandTotal = cartTotal + shipping;
@@ -57,13 +55,6 @@ export default function CartScreen() {
   const totalSavings = Math.max(0, totalMrp - cartTotal);
 
   const handleCheckout = () => {
-    if (!user) {
-      Alert.alert(t('auth.loginRequired'), t('auth.loginToCheckout'), [
-        { text: t('common.cancel'), style: 'cancel' },
-        { text: t('common.login'), onPress: () => router.push({ pathname: '/(auth)/login', params: { returnTo: '/checkout' } }) },
-      ]);
-      return;
-    }
     router.push('/checkout');
   };
 

@@ -69,6 +69,7 @@ export const hi: TranslationTree = {
     loginToWishlist: "विशलिस्ट में जोड़ने के लिए लॉगिन करें।",
     loginToReview: "रिव्यू लिखने के लिए लॉगिन करें।",
     loginToCheckout: "चेकआउट के लिए लॉगिन करें",
+    loginToPlaceOrder: "ऑर्डर देने के लिए कृपया लॉगिन करें",
     loginToOrder: "ऑर्डर देने के लिए लॉगिन करें।",
     nameMin: "नाम कम से कम 2 अक्षर का होना चाहिए",
     welcomeTitle: "BuyLow में स्वागत है!",
