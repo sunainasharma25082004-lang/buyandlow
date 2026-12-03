@@ -5,6 +5,7 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import { Colors, Shadows } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
 import { FESTIVE_CARDS } from '../../constants/homeCards';
+import { keywordSearchHref } from '../../utils/searchRoute';
 import useHomeCardImage, { useKeywordMaxDiscount, useKeywordMinPrice } from '../../hooks/useHomeCardImage';
 
 export default function FestiveBentoGrid() {
@@ -49,7 +50,7 @@ export default function FestiveBentoGrid() {
         {/* Left Featured Big Card */}
         <TouchableOpacity
           style={[styles.bigCard, { width: leftWidth }]}
-          onPress={() => router.push('/category/Electronics')}
+          onPress={() => router.push(keywordSearchHref(FESTIVE_CARDS.featured.keyword))}
           activeOpacity={0.88}
         >
           <View style={styles.bigCardHeader}>
@@ -85,7 +86,7 @@ export default function FestiveBentoGrid() {
           {/* Card 1: Kitchen Tools */}
           <TouchableOpacity
             style={[styles.smallCard, { width: rightCardWidth, backgroundColor: '#EFF6FF' }]}
-            onPress={() => router.push('/category/crockry')}
+            onPress={() => router.push(keywordSearchHref(FESTIVE_CARDS.kitchen.keyword))}
             activeOpacity={0.85}
           >
             <View>
@@ -104,7 +105,7 @@ export default function FestiveBentoGrid() {
           {/* Card 2: Crockery & Dining */}
           <TouchableOpacity
             style={[styles.smallCard, { width: rightCardWidth, backgroundColor: '#FEF3C7' }]}
-            onPress={() => router.push('/category/crockry')}
+            onPress={() => router.push(keywordSearchHref(FESTIVE_CARDS.crockery.keyword))}
             activeOpacity={0.85}
           >
             <View>
@@ -123,7 +124,7 @@ export default function FestiveBentoGrid() {
           {/* Card 3: Home Audio */}
           <TouchableOpacity
             style={[styles.smallCard, { width: rightCardWidth, backgroundColor: '#F3E8FF' }]}
-            onPress={() => router.push('/category/Electronics')}
+            onPress={() => router.push(keywordSearchHref(FESTIVE_CARDS.audio.keyword))}
             activeOpacity={0.85}
           >
             <View>
@@ -142,7 +143,7 @@ export default function FestiveBentoGrid() {
           {/* Card 4: Home Utility */}
           <TouchableOpacity
             style={[styles.smallCard, { width: rightCardWidth, backgroundColor: '#ECFDF5' }]}
-            onPress={() => router.push('/category/crockry')}
+            onPress={() => router.push(keywordSearchHref(FESTIVE_CARDS.storage.keyword))}
             activeOpacity={0.85}
           >
             <View>

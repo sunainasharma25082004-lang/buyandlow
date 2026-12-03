@@ -5,6 +5,7 @@ import { Colors, Shadows } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
 import { ESSENTIALS_CARDS, type HomeCard } from '../../constants/homeCards';
 import useHomeCardImage from '../../hooks/useHomeCardImage';
+import { keywordSearchHref } from '../../utils/searchRoute';
 
 function CardImage({ card }: { card: HomeCard }) {
   const uri = useHomeCardImage(card);
@@ -36,7 +37,7 @@ export default function PastelCategoryGrid() {
           <TouchableOpacity
             key={item.id}
             style={[styles.itemWrap, { width: cardWidth }]}
-            onPress={() => router.push(item.route as any)}
+            onPress={() => router.push(keywordSearchHref(item.keyword))}
             activeOpacity={0.82}
           >
             {/* Pastel rounded background card */}

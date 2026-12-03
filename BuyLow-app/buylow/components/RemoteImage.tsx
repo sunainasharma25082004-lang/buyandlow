@@ -48,7 +48,7 @@ export default function RemoteImage({
   const isWeb = Platform.OS === 'web';
 
   return (
-    <View style={[styles.wrap, style]}>
+    <View style={[styles.wrap, style]} pointerEvents="none">
       {!isWeb && !loaded ? (
         <Skeleton borderRadius={0} style={StyleSheet.absoluteFillObject} />
       ) : null}

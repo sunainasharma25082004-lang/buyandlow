@@ -5,6 +5,7 @@ import { Colors } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
 import { QUICK_PICKS, type QuickPick } from '../../constants/homeCards';
 import useHomeCardImage from '../../hooks/useHomeCardImage';
+import { keywordSearchHref } from '../../utils/searchRoute';
 
 function PickImage({ item }: { item: QuickPick }) {
   const uri = useHomeCardImage(item);
@@ -31,7 +32,7 @@ export default function QuickPicksRail() {
           <TouchableOpacity
             key={item.id}
             style={styles.pickItem}
-            onPress={() => router.push(item.route as any)}
+            onPress={() => router.push(keywordSearchHref(item.keyword))}
             activeOpacity={0.8}
           >
             <View style={styles.avatarCircle}>

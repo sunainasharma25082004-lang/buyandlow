@@ -12,7 +12,7 @@ import {
 import { Feather, Ionicons, FontAwesome } from '@expo/vector-icons';
 import RemoteImage from '../../components/RemoteImage';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useFocusEffect } from 'expo-router';
+import { useRouter, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import storage from '../../utils/storage';
 import { Colors, Shadows } from '../../constants/colors';
 import { useCart } from '../../context/CartContext';
@@ -41,6 +41,15 @@ export default function SearchScreen() {
   const [totalCount, setTotalCount] = useState(0);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
+  const params = useLocalSearchParams<{ keyword?: string; ts?: string }>();
+
+  // Home cards open this screen with ?keyword=...
+  useEffect(() => {
+    const k = typeof params.keyword === 'string' ? params.keyword.trim() : '';
+    if (!k) return;
+    setKeyword(k);
+    setSelectedCategory('All');
+  }, [params.keyword, params.ts]);
 
   useFocusEffect(
     useCallback(() => {
