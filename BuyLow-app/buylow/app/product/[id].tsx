@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react';
+import { FREE_SHIPPING_MIN } from '../../constants/shop';
 import {
   View,
   Text,
@@ -547,7 +548,7 @@ export default function ProductDetailScreen() {
                 <Feather name="truck" size={18} color={Colors.primary} />
               </View>
               <Text style={styles.trustTitle}>Free Delivery</Text>
-              <Text style={styles.trustSubtitle}>Fast Dispatch</Text>
+              <Text style={styles.trustSubtitle}>On ₹{FREE_SHIPPING_MIN}+</Text>
             </View>
 
             <View style={styles.trustItem}>
@@ -560,18 +561,10 @@ export default function ProductDetailScreen() {
 
             <View style={styles.trustItem}>
               <View style={styles.trustIconWrap}>
-                <Feather name="shield" size={18} color={Colors.primary} />
-              </View>
-              <Text style={styles.trustTitle}>100% Genuine</Text>
-              <Text style={styles.trustSubtitle}>Direct Quality</Text>
-            </View>
-
-            <View style={styles.trustItem}>
-              <View style={styles.trustIconWrap}>
                 <Feather name="dollar-sign" size={18} color={Colors.primary} />
               </View>
-              <Text style={styles.trustTitle}>Pay On Delivery</Text>
-              <Text style={styles.trustSubtitle}>Cash / UPI</Text>
+              <Text style={styles.trustTitle}>Secure Payment</Text>
+              <Text style={styles.trustSubtitle}>UPI & Cards</Text>
             </View>
           </View>
 

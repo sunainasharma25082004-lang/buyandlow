@@ -62,10 +62,9 @@ export default function RecommendedProducts() {
         <View style={styles.headerLeft}>
           <View style={styles.badgeRow}>
             <Ionicons name="sparkles" size={12} color="#D97706" />
-            <Text style={styles.badgeText}>FEATURED PICKS</Text>
+            <Text style={styles.badgeText}>TOP RATED</Text>
           </View>
-          <Text style={styles.title}>Curated Recommendations</Text>
-          <Text style={styles.subtitle}>Handpicked selections from our verified catalog</Text>
+          <Text style={styles.title}>Top Rated Products</Text>
         </View>
 
         <TouchableOpacity
@@ -81,7 +80,7 @@ export default function RecommendedProducts() {
       {loading ? (
         <View style={styles.loadingBox}>
           <ActivityIndicator color={Colors.primary} size="small" />
-          <Text style={styles.loadingText}>Finding best recommendations...</Text>
+          <Text style={styles.loadingText}>Loading products...</Text>
         </View>
       ) : (
         <ScrollView

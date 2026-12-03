@@ -60,7 +60,6 @@ export default function RazorpayCheckout({
           currency: ${JSON.stringify(currency)},
           name: 'BuyLow India',
           description: 'Order Payment',
-          image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=200&q=80',
           order_id: ${JSON.stringify(razorpayOrderId)},
           prefill: {
             name: ${JSON.stringify(userName)},

@@ -191,7 +191,7 @@ export default function CartScreen() {
               <View style={styles.trustStrip}>
                 <MaterialIcons name="verified-user" size={18} color="#059669" />
                 <Text style={styles.trustText}>
-                  Safe and secure payments · 100% Authentic products
+                  Secure online payments via Razorpay
                 </Text>
               </View>
             </View>

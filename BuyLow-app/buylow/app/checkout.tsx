@@ -410,7 +410,7 @@ export default function CheckoutScreen() {
               </View>
               <View style={styles.payTextWrap}>
                 <Text style={styles.payOptionTitle}>Razorpay Online (UPI, Cards, NetBanking)</Text>
-                <Text style={styles.payOptionDesc}>Instant & 100% secure encrypted payment</Text>
+                <Text style={styles.payOptionDesc}>Pay securely via Razorpay</Text>
               </View>
               <Ionicons
                 name="checkmark-circle"

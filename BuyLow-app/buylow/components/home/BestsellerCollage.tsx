@@ -4,53 +4,48 @@ import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Colors, Shadows } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
+import { BESTSELLER_CARDS, type CollageCard } from '../../constants/homeCards';
+import { useCategoryPreview } from '../../hooks/useHomeCardImage';
 
-type CollageCard = {
-  id: string;
-  title: string;
-  countBadge: string;
-  route: string;
-  images: [string, string, string, string];
-};
+function Collage({ card, onPress }: { card: CollageCard; onPress: () => void }) {
+  const { images, total } = useCategoryPreview(card.category, 4);
+  const more = total - images.length;
+  const slots = [0, 1, 2, 3];
 
-const BESTSELLERS: CollageCard[] = [
-  {
-    id: 'crockery',
-    title: 'Crockery & Dining',
-    countBadge: '+56 more',
-    route: '/category/crockry',
-    images: [
-      'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=200',
-      'https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=200',
-      'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=200',
-      'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=200',
-    ],
-  },
-  {
-    id: 'electronics',
-    title: 'Electronics & Audio',
-    countBadge: '+93 more',
-    route: '/category/Electronics',
-    images: [
-      'https://images.unsplash.com/photo-1544816155-12df9643f363?w=200',
-      'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=200',
-      'https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=200',
-      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200',
-    ],
-  },
-  {
-    id: 'kitchen',
-    title: 'Kitchen Essentials',
-    countBadge: '+15 more',
-    route: '/category/crockry',
-    images: [
-      'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=200',
-      'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=200',
-      'https://images.unsplash.com/photo-1544816155-12df9643f363?w=200',
-      'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=200',
-    ],
-  },
-];
+  return (
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.88}>
+      {/* 2x2 Collage Container */}
+      <View style={styles.collageGrid}>
+        <View style={styles.collageRow}>
+          {slots.slice(0, 2).map((i) => (
+            <View key={i} style={styles.miniBox}>
+              <RemoteImage uri={images[i]} style={styles.miniImage} contentFit="contain" />
+            </View>
+          ))}
+        </View>
+        <View style={styles.collageRow}>
+          {slots.slice(2).map((i) => (
+            <View key={i} style={styles.miniBox}>
+              <RemoteImage uri={images[i]} style={styles.miniImage} contentFit="contain" />
+            </View>
+          ))}
+        </View>
+
+        {/* Count Overlay Badge (real remaining product count) */}
+        {more > 0 && (
+          <View style={styles.countBadge}>
+            <Text style={styles.countText}>+{more} more</Text>
+          </View>
+        )}
+      </View>
+
+      {/* Title */}
+      <Text style={styles.cardTitle} numberOfLines={1}>
+        {card.title}
+      </Text>
+    </TouchableOpacity>
+  );
+}
 
 export default function BestsellerCollage() {
   const router = useRouter();
@@ -60,7 +55,6 @@ export default function BestsellerCollage() {
       <View style={styles.header}>
         <View>
           <Text style={styles.sectionTitle}>Bestsellers</Text>
-          <Text style={styles.subtitle}>Most popular across India</Text>
         </View>
         <TouchableOpacity
           style={styles.seeAllBtn}
@@ -77,43 +71,12 @@ export default function BestsellerCollage() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {BESTSELLERS.map((card) => (
-          <TouchableOpacity
+        {BESTSELLER_CARDS.map((card) => (
+          <Collage
             key={card.id}
-            style={styles.card}
-            onPress={() => router.push(card.route as any)}
-            activeOpacity={0.88}
-          >
-            {/* 2x2 Collage Container */}
-            <View style={styles.collageGrid}>
-              <View style={styles.collageRow}>
-                <View style={styles.miniBox}>
-                  <RemoteImage uri={card.images[0]} style={styles.miniImage} contentFit="contain" />
-                </View>
-                <View style={styles.miniBox}>
-                  <RemoteImage uri={card.images[1]} style={styles.miniImage} contentFit="contain" />
-                </View>
-              </View>
-              <View style={styles.collageRow}>
-                <View style={styles.miniBox}>
-                  <RemoteImage uri={card.images[2]} style={styles.miniImage} contentFit="contain" />
-                </View>
-                <View style={styles.miniBox}>
-                  <RemoteImage uri={card.images[3]} style={styles.miniImage} contentFit="contain" />
-                </View>
-              </View>
-
-              {/* Count Overlay Badge */}
-              <View style={styles.countBadge}>
-                <Text style={styles.countText}>{card.countBadge}</Text>
-              </View>
-            </View>
-
-            {/* Title */}
-            <Text style={styles.cardTitle} numberOfLines={1}>
-              {card.title}
-            </Text>
-          </TouchableOpacity>
+            card={card}
+            onPress={() => router.push(`/category/${encodeURIComponent(card.category)}` as any)}
+          />
         ))}
       </ScrollView>
     </View>

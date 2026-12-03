@@ -1,40 +1,25 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { Feather, Ionicons } from '@expo/vector-icons';
+import { Feather } from '@expo/vector-icons';
 import { Colors } from '../../constants/colors';
-import { useLanguage } from '../../context/LanguageContext';
+import { FREE_SHIPPING_MIN } from '../../constants/shop';
 
 export default function Features() {
-  const { t } = useLanguage();
 
   const trustBadges = [
-    {
-      id: 'genuine',
-      icon: <Ionicons name="shield-checkmark" size={18} color="#059669" />,
-      bg: '#D1FAE5',
-      title: '100% Genuine',
-      sub: 'Direct Sourced',
-    },
     {
       id: 'shipping',
       icon: <Feather name="truck" size={18} color="#2563EB" />,
       bg: '#DBEAFE',
       title: 'Free Shipping',
-      sub: 'Orders ₹999+',
-    },
-    {
-      id: 'dispatch',
-      icon: <Feather name="box" size={18} color="#D97706" />,
-      bg: '#FEF3C7',
-      title: 'Fast Dispatch',
-      sub: 'Direct Warehouse',
+      sub: `Orders ₹${FREE_SHIPPING_MIN}+`,
     },
     {
       id: 'payments',
       icon: <Feather name="lock" size={17} color="#7C3AED" />,
       bg: '#EDE9FE',
       title: 'Safe Payments',
-      sub: 'UPI, Cards & COD',
+      sub: 'UPI & Cards',
     },
     {
       id: 'support',

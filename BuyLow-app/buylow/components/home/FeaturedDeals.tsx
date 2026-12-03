@@ -114,7 +114,6 @@ export default function FeaturedDeals() {
             ) : null}
           </View>
           <Text style={styles.title}>{t('home.topDeals') || 'Featured Deals'}</Text>
-          <Text style={styles.subtitle}>Verified discounts on catalog products</Text>
         </View>
 
         <TouchableOpacity

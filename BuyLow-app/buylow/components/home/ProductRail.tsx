@@ -111,10 +111,6 @@ function RailCard({
           <Text style={styles.brand} numberOfLines={1}>
             {item.brand || item.category || 'BuyLow'}
           </Text>
-          <View style={styles.assuredTag}>
-            <Ionicons name="checkmark-circle" size={9} color="#059669" />
-            <Text style={styles.assuredText}>Assured</Text>
-          </View>
         </View>
 
         <Text style={styles.name} numberOfLines={2}>
@@ -130,9 +126,9 @@ function RailCard({
           ) : null}
           {reviews > 0 ? (
             <Text style={styles.reviewsText}>({reviews})</Text>
-          ) : (
+          ) : Number((item as any).stock) > 0 ? (
             <Text style={styles.freeDeliv}>In Stock</Text>
-          )}
+          ) : null}
         </View>
 
         <View style={styles.priceRow}>

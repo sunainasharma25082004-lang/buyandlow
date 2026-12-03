@@ -48,3 +48,16 @@ export const QUICK_PICKS: QuickPick[] = [
   { id: 'dining', label: 'Dining Set', image: '', keyword: 'rajbhog plate' },
   { id: 'holders', label: 'Cutlery Stand', image: '', keyword: 'cutlery holder' },
 ];
+
+// "Bestsellers" collages: 4 most popular products + real count from each category
+export type CollageCard = {
+  id: string;
+  title: string;
+  category: string;
+};
+
+export const BESTSELLER_CARDS: CollageCard[] = [
+  { id: 'crockery', title: 'Crockery & Dining', category: 'crockry' },
+  { id: 'electronics', title: 'Electronics', category: 'Electronics' },
+  { id: 'kitchen', title: 'Kitchen Appliances', category: 'Kitchen Appliance' },
+];

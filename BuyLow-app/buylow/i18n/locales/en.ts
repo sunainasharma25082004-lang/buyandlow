@@ -257,7 +257,7 @@ export const en: TranslationTree = {
     browse: "Browse by category",
     noProducts: "No products in this category yet",
     allCategories: "Shop by Category",
-    browseAdmin: "Explore curated collections at guaranteed low prices",
+    browseAdmin: "Browse all product categories",
     loadingCategories: "Loading categories...",
     noCategoriesYet: "No categories yet",
     loadError:

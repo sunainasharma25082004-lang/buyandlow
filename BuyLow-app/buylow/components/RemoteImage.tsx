@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Image, ImageStyle } from 'expo-image';
 import { Platform, StyleProp, StyleSheet, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { resolveMediaUrl } from '../config/api';
 import { PLACEHOLDER_PRODUCT } from '../constants/images';
 import Skeleton from './ui/Skeleton';
@@ -47,6 +48,14 @@ export default function RemoteImage({
 
   const isWeb = Platform.OS === 'web';
 
+  if (!displayUri) {
+    return (
+      <View style={[styles.wrap, styles.placeholder, style]} pointerEvents="none">
+        <Feather name="image" size={20} color="#CBD5E1" />
+      </View>
+    );
+  }
+
   return (
     <View style={[styles.wrap, style]} pointerEvents="none">
       {!isWeb && !loaded ? (
@@ -74,6 +83,11 @@ const styles = StyleSheet.create({
   wrap: {
     overflow: 'hidden',
     backgroundColor: 'transparent',
+  },
+  placeholder: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F1F5F9',
   },
   visible: {
     opacity: 1,

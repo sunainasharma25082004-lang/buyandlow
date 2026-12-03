@@ -123,10 +123,6 @@ export default function ProductGridCard({ product }: Props) {
           <Text style={styles.brand} numberOfLines={1}>
             {product.brand || product.category || 'BuyLow'}
           </Text>
-          <View style={styles.assuredTag}>
-            <Ionicons name="shield-checkmark" size={10} color="#059669" />
-            <Text style={styles.assuredText}>Assured</Text>
-          </View>
         </View>
 
         {/* Product Title - 2 lines max */}
@@ -141,16 +137,12 @@ export default function ProductGridCard({ product }: Props) {
               <FontAwesome name="star" size={9} color="#D97706" />
               <Text style={styles.ratingText}>{rating.toFixed(1)}</Text>
             </View>
-          ) : (
-            <View style={styles.unitBadge}>
-              <Text style={styles.unitText}>1 Unit</Text>
-            </View>
-          )}
+          ) : null}
           {reviews > 0 ? (
             <Text style={styles.reviewsText}>({reviews})</Text>
-          ) : (
+          ) : Number((product as any).stock) > 0 ? (
             <Text style={styles.inStockText}>In Stock</Text>
-          )}
+          ) : null}
         </View>
 
         {/* Price & Modern Quick ADD / Stepper Row (Flipkart / Blinkit Style) */}

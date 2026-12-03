@@ -82,7 +82,7 @@ export default function DepartmentShowcase() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Text style={styles.title}>Shop by Department</Text>
-          <Text style={styles.subtitle}>Explore curated departments with guaranteed genuine products</Text>
+          <Text style={styles.subtitle}>Explore products by department</Text>
         </View>
 
         {selectedDept !== 'All' ? (

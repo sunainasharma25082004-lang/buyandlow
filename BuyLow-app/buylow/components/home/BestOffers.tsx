@@ -8,18 +8,19 @@ import {
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { useCatalogTotal } from '../../hooks/useHomeCardImage';
 import { Colors, Shadows } from '../../constants/colors';
 import { FREE_SHIPPING_MIN } from '../../constants/shop';
 
 export default function BestOffers() {
   const router = useRouter();
+  const catalogTotal = useCatalogTotal();
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Text style={styles.title}>Shopping Benefits & Assurances</Text>
-          <Text style={styles.subtitle}>Verified service promises for every order</Text>
+          <Text style={styles.title}>Shopping Benefits</Text>
         </View>
       </View>
 
@@ -52,18 +53,20 @@ export default function BestOffers() {
           </TouchableOpacity>
         </View>
 
-        {/* Card 2: 100% Genuine Direct Sourcing */}
+        {/* Card 2: Real catalog size */}
         <View style={[styles.offerCard, styles.cardBlue]}>
           <View style={styles.topBadgeRow}>
             <View style={styles.pillTag}>
-              <Text style={styles.pillTagText}>DIRECT SOURCED</Text>
+              <Text style={styles.pillTagText}>FULL CATALOG</Text>
             </View>
             <Ionicons name="shield-checkmark" size={19} color="#2563EB" />
           </View>
 
-          <Text style={styles.cardTitle}>151+ Verified Products</Text>
+          <Text style={styles.cardTitle}>
+            {catalogTotal != null ? `${catalogTotal} Products` : 'Browse Products'}
+          </Text>
           <Text style={styles.cardSubtitle}>
-            Every product is directly sourced from manufacturers with genuine quality verification.
+            Kitchen, crockery, electronics, grocery and home products in one place.
           </Text>
 
           <TouchableOpacity

@@ -7,7 +7,6 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import Carousel from 'react-native-reanimated-carousel';
 import { Colors, Shadows } from '../../constants/colors';
-import { BANNER_SLIDES } from '../../constants/images';
 import { SCREEN_WIDTH, horizontalPadding, isTablet } from '../../utils/responsive';
 import { getAppBanners, resolveMediaUrl } from '../../services/api';
 import type { AppBanner } from '../../types/api';
@@ -38,40 +37,6 @@ export default function BannerSlider() {
   const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const fallbackSlides: BannerSlide[] = useMemo(
-    () =>
-      BANNER_SLIDES.map((item) => {
-        const key = item.id as '1' | '2' | '3';
-        const labels: Record<string, { label: string; title: string; subtitle: string }> = {
-          '1': {
-            label: t('home.banner1Label') || 'DEAL OF THE DAY',
-            title: t('home.banner1Title') || 'Electronics Fest',
-            subtitle: t('home.banner1Subtitle') || 'Up to 60% off on top gadgets',
-          },
-          '2': {
-            label: t('home.banner2Label') || 'KITCHEN SPECIAL',
-            title: t('home.banner2Title') || 'Modern Kitchen',
-            subtitle: t('home.banner2Subtitle') || 'Appliances starting at ₹499',
-          },
-          '3': {
-            label: t('home.banner3Label') || 'DINING & DECOR',
-            title: t('home.banner3Title') || 'Premium Crockery',
-            subtitle: t('home.banner3Subtitle') || 'Elegant sets at low prices',
-          },
-        };
-        const copy = labels[key] || labels['1'];
-        return {
-          id: item.id,
-          label: copy.label,
-          title: copy.title,
-          subtitle: copy.subtitle,
-          image: item.image,
-          route: item.route,
-        };
-      }),
-    [t],
-  );
-
   const [slides, setSlides] = useState<BannerSlide[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -82,10 +47,10 @@ export default function BannerSlider() {
       .then((res) => {
         if (!mounted) return;
         const next = (res.banners || []).map(toSlide);
-        setSlides(next.length > 0 ? next : fallbackSlides);
+        setSlides(next.filter((slide) => Boolean(slide.image)));
       })
       .catch(() => {
-        setSlides(fallbackSlides);
+        if (mounted) setSlides([]);
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -94,7 +59,7 @@ export default function BannerSlider() {
     return () => {
       mounted = false;
     };
-  }, [fallbackSlides]);
+  }, []);
 
   const data = useMemo(() => slides, [slides]);
 
@@ -132,6 +97,11 @@ export default function BannerSlider() {
 
   if (loading) {
     return <BannerSkeleton />;
+  }
+
+  // No admin banners loaded: hide the banner area entirely.
+  if (data.length === 0) {
+    return null;
   }
 
   return (

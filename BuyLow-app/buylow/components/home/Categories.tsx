@@ -60,7 +60,7 @@ export default function Categories({ homeOnly = false, showHeader = true }: Cate
         <View style={styles.header}>
           <View style={styles.headerLeft}>
             <Text style={styles.title}>{t('categories.allCategories') || 'Shop by Category'}</Text>
-            <Text style={styles.subtitle}>Curated collections at guaranteed low prices</Text>
+            <Text style={styles.subtitle}>Browse all product categories</Text>
           </View>
           <TouchableOpacity
             style={styles.viewAllBtn}
