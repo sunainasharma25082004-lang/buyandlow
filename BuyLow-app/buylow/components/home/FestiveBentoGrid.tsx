@@ -4,10 +4,17 @@ import { useRouter } from 'expo-router';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { Colors, Shadows } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
+import { FESTIVE_CARDS } from '../../constants/homeCards';
+import useHomeCardImage from '../../hooks/useHomeCardImage';
 
 export default function FestiveBentoGrid() {
   const router = useRouter();
   const { width } = useWindowDimensions();
+  const featuredImage = useHomeCardImage(FESTIVE_CARDS.featured);
+  const kitchenImage = useHomeCardImage(FESTIVE_CARDS.kitchen);
+  const crockeryImage = useHomeCardImage(FESTIVE_CARDS.crockery);
+  const audioImage = useHomeCardImage(FESTIVE_CARDS.audio);
+  const storageImage = useHomeCardImage(FESTIVE_CARDS.storage);
 
   // Responsive sizing
   const isTablet = width >= 768;
@@ -50,7 +57,7 @@ export default function FestiveBentoGrid() {
 
           <View style={styles.bigCardImageWrap}>
             <RemoteImage
-              uri="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"
+              uri={featuredImage}
               style={styles.bigImage}
               contentFit="contain"
             />
@@ -78,7 +85,7 @@ export default function FestiveBentoGrid() {
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage
-                uri="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=300"
+                uri={kitchenImage}
                 style={styles.smallImage}
                 contentFit="contain"
               />
@@ -97,7 +104,7 @@ export default function FestiveBentoGrid() {
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage
-                uri="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=300"
+                uri={crockeryImage}
                 style={styles.smallImage}
                 contentFit="contain"
               />
@@ -116,7 +123,7 @@ export default function FestiveBentoGrid() {
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage
-                uri="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=300"
+                uri={audioImage}
                 style={styles.smallImage}
                 contentFit="contain"
               />
@@ -135,7 +142,7 @@ export default function FestiveBentoGrid() {
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage
-                uri="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=300"
+                uri={storageImage}
                 style={styles.smallImage}
                 contentFit="contain"
               />

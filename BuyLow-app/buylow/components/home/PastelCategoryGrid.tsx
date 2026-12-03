@@ -3,73 +3,13 @@ import { View, Text, StyleSheet, TouchableOpacity, useWindowDimensions } from 'r
 import { useRouter } from 'expo-router';
 import { Colors, Shadows } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
+import { ESSENTIALS_CARDS, type HomeCard } from '../../constants/homeCards';
+import useHomeCardImage from '../../hooks/useHomeCardImage';
 
-type CategoryItem = {
-  id: string;
-  name: string;
-  bgColor: string;
-  image: string;
-  route: string;
-};
-
-const ITEMS: CategoryItem[] = [
-  {
-    id: 'kettles',
-    name: 'Electric Kettles',
-    bgColor: '#E0F2FE', // Soft sky blue
-    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=300',
-    route: '/category/Electronics',
-  },
-  {
-    id: 'crockery',
-    name: 'Table Crockery',
-    bgColor: '#FEF3C7', // Soft warm amber
-    image: 'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'kitchenware',
-    name: 'Mixers & Choppers',
-    bgColor: '#FFE4E6', // Soft rose pink
-    image: 'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'audio',
-    name: 'Sound & Audio',
-    bgColor: '#CCFBF1', // Soft mint teal
-    image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=300',
-    route: '/category/Electronics',
-  },
-  {
-    id: 'stands',
-    name: 'Napkin Stands',
-    bgColor: '#FFEDD5', // Soft warm peach
-    image: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'storage',
-    name: 'Cutlery & Storage',
-    bgColor: '#F3E8FF', // Soft lavender
-    image: 'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'glassware',
-    name: 'Dining Glassware',
-    bgColor: '#DBEAFE', // Soft indigo blue
-    image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'appliances',
-    name: 'Home Utility',
-    bgColor: '#DCFCE7', // Soft emerald green
-    image: 'https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=300',
-    route: '/category/Electronics',
-  },
-];
+function CardImage({ card }: { card: HomeCard }) {
+  const uri = useHomeCardImage(card);
+  return <RemoteImage uri={uri} style={styles.image} contentFit="contain" />;
+}
 
 export default function PastelCategoryGrid() {
   const router = useRouter();
@@ -92,7 +32,7 @@ export default function PastelCategoryGrid() {
       </View>
 
       <View style={[styles.grid, { gap }]}>
-        {ITEMS.map((item) => (
+        {ESSENTIALS_CARDS.map((item) => (
           <TouchableOpacity
             key={item.id}
             style={[styles.itemWrap, { width: cardWidth }]}
@@ -101,7 +41,7 @@ export default function PastelCategoryGrid() {
           >
             {/* Pastel rounded background card */}
             <View style={[styles.card, { backgroundColor: item.bgColor }]}>
-              <RemoteImage uri={item.image} style={styles.image} contentFit="contain" />
+              <CardImage card={item} />
             </View>
 
             {/* Label below */}
