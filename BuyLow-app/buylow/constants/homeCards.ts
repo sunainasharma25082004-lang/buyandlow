@@ -31,3 +31,22 @@ export const FESTIVE_CARDS = {
   audio: { image: '', keyword: 'speaker' },
   storage: { image: '', keyword: 'storage box' },
 };
+
+export type QuickPick = {
+  id: string;
+  label: string;
+  image: string;
+  keyword: string;
+  route: string;
+};
+
+// "Festive Quick Picks" circle rail
+export const QUICK_PICKS: QuickPick[] = [
+  { id: 'kettles', label: 'Kettles', image: '', keyword: 'kettle', route: '/category/Electronics' },
+  { id: 'crockery', label: 'Crockery', image: '', keyword: 'dip bowl', route: '/category/crockry' },
+  { id: 'choppers', label: 'Choppers', image: '', keyword: 'vegetable chopper', route: '/category/crockry' },
+  { id: 'audio', label: 'Sound & Audio', image: '', keyword: 'speaker', route: '/category/Electronics' },
+  { id: 'storage', label: 'Storage', image: '', keyword: 'storage box', route: '/category/crockry' },
+  { id: 'dining', label: 'Dining Set', image: '', keyword: 'rajbhog plate', route: '/category/crockry' },
+  { id: 'holders', label: 'Cutlery Stand', image: '', keyword: 'cutlery holder', route: '/category/crockry' },
+];

@@ -18,6 +18,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { Colors, Shadows, Gradients } from '../../constants/colors';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
+import { ENABLE_GOOGLE_LOGIN } from '../../config/google';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -191,7 +192,7 @@ export default function RegisterScreen() {
               </View>
             ) : null}
 
-            <GoogleSignInButton onSuccess={handleGoogle} disabled={loading} />
+            {ENABLE_GOOGLE_LOGIN && <GoogleSignInButton onSuccess={handleGoogle} disabled={loading} />}
 
             {Platform.OS === 'ios' && (
               <TouchableOpacity

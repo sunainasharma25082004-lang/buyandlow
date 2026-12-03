@@ -10,6 +10,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import CustomHeader from '../../../components/CustomHeader';
 import GoogleSignInButton from '../../../components/GoogleSignInButton';
+import { ENABLE_GOOGLE_LOGIN } from '../../../config/google';
 
 export default function AccountScreen() {
   const router = useRouter();
@@ -130,9 +131,11 @@ export default function AccountScreen() {
               <Text style={styles.loginTitle}>{t('account.welcome')}</Text>
               <Text style={styles.loginSubtitle}>{t('account.welcomeSubtitle')}</Text>
             </View>
-            <View style={styles.googleWrap}>
-              <GoogleSignInButton onSuccess={loginWithGoogle} />
-            </View>
+            {ENABLE_GOOGLE_LOGIN && (
+              <View style={styles.googleWrap}>
+                <GoogleSignInButton onSuccess={loginWithGoogle} />
+              </View>
+            )}
             <View style={styles.authButtonsRow}>
               <TouchableOpacity
                 style={styles.loginBtn}

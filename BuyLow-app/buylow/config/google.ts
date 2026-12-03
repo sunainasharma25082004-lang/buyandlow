@@ -1,6 +1,9 @@
 import { Platform } from 'react-native';
 import { makeRedirectUri } from 'expo-auth-session';
 
+// Set to true to show "Continue with Google" on all screens again.
+export const ENABLE_GOOGLE_LOGIN = false;
+
 const trimTrailingSlash = (value: string) => value.replace(/\/+$/, '');
 
 const isLanHost = (host: string) =>

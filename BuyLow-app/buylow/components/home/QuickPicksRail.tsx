@@ -3,58 +3,13 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { useRouter } from 'expo-router';
 import { Colors } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
+import { QUICK_PICKS, type QuickPick } from '../../constants/homeCards';
+import useHomeCardImage from '../../hooks/useHomeCardImage';
 
-type PickItem = {
-  id: string;
-  label: string;
-  image: string;
-  route: string;
-};
-
-const PICKS: PickItem[] = [
-  {
-    id: 'kettles',
-    label: 'Kettles',
-    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=300',
-    route: '/category/Electronics',
-  },
-  {
-    id: 'crockery',
-    label: 'Crockery',
-    image: 'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'mixers',
-    label: 'Mixers',
-    image: 'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'audio',
-    label: 'Sound & Audio',
-    image: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=300',
-    route: '/category/Electronics',
-  },
-  {
-    id: 'storage',
-    label: 'Storage',
-    image: 'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'dining',
-    label: 'Dining Set',
-    image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=300',
-    route: '/category/crockry',
-  },
-  {
-    id: 'holders',
-    label: 'Cutlery Stand',
-    image: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=300',
-    route: '/category/crockry',
-  },
-];
+function PickImage({ item }: { item: QuickPick }) {
+  const uri = useHomeCardImage(item);
+  return <RemoteImage uri={uri} style={styles.avatarImage} contentFit="cover" />;
+}
 
 export default function QuickPicksRail() {
   const router = useRouter();
@@ -72,7 +27,7 @@ export default function QuickPicksRail() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        {PICKS.map((item) => (
+        {QUICK_PICKS.map((item) => (
           <TouchableOpacity
             key={item.id}
             style={styles.pickItem}
@@ -80,7 +35,7 @@ export default function QuickPicksRail() {
             activeOpacity={0.8}
           >
             <View style={styles.avatarCircle}>
-              <RemoteImage uri={item.image} style={styles.avatarImage} contentFit="cover" />
+              <PickImage item={item} />
             </View>
             <Text style={styles.pickLabel} numberOfLines={1}>
               {item.label}

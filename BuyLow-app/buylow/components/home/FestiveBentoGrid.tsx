@@ -5,7 +5,7 @@ import { Feather, Ionicons } from '@expo/vector-icons';
 import { Colors, Shadows } from '../../constants/colors';
 import RemoteImage from '../RemoteImage';
 import { FESTIVE_CARDS } from '../../constants/homeCards';
-import useHomeCardImage from '../../hooks/useHomeCardImage';
+import useHomeCardImage, { useKeywordMaxDiscount, useKeywordMinPrice } from '../../hooks/useHomeCardImage';
 
 export default function FestiveBentoGrid() {
   const router = useRouter();
@@ -15,6 +15,11 @@ export default function FestiveBentoGrid() {
   const crockeryImage = useHomeCardImage(FESTIVE_CARDS.crockery);
   const audioImage = useHomeCardImage(FESTIVE_CARDS.audio);
   const storageImage = useHomeCardImage(FESTIVE_CARDS.storage);
+  const featuredPrice = useKeywordMinPrice(FESTIVE_CARDS.featured.keyword);
+  const featuredDiscount = useKeywordMaxDiscount(FESTIVE_CARDS.featured.keyword);
+  const kitchenPrice = useKeywordMinPrice(FESTIVE_CARDS.kitchen.keyword);
+  const crockeryPrice = useKeywordMinPrice(FESTIVE_CARDS.crockery.keyword);
+  const storagePrice = useKeywordMinPrice(FESTIVE_CARDS.storage.keyword);
 
   // Responsive sizing
   const isTablet = width >= 768;
@@ -48,11 +53,15 @@ export default function FestiveBentoGrid() {
           activeOpacity={0.88}
         >
           <View style={styles.bigCardHeader}>
-            <View style={styles.flashTag}>
-              <Text style={styles.flashTagText}>UP TO 70% OFF</Text>
-            </View>
+            {featuredDiscount != null && (
+              <View style={styles.flashTag}>
+                <Text style={styles.flashTagText}>UP TO {featuredDiscount}% OFF</Text>
+              </View>
+            )}
             <Text style={styles.bigCardSubtitle}>Electric Kettles</Text>
-            <Text style={styles.bigCardTitle}>Starting at ₹109</Text>
+            {featuredPrice != null && (
+              <Text style={styles.bigCardTitle}>Starting at ₹{featuredPrice}</Text>
+            )}
           </View>
 
           <View style={styles.bigCardImageWrap}>
@@ -81,7 +90,7 @@ export default function FestiveBentoGrid() {
           >
             <View>
               <Text style={styles.smallCardTitle}>Kitchen</Text>
-              <Text style={styles.smallCardSub}>From ₹99</Text>
+              {kitchenPrice != null && <Text style={styles.smallCardSub}>From ₹{kitchenPrice}</Text>}
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage
@@ -100,7 +109,7 @@ export default function FestiveBentoGrid() {
           >
             <View>
               <Text style={styles.smallCardTitle}>Crockery</Text>
-              <Text style={styles.smallCardSub}>From ₹109</Text>
+              {crockeryPrice != null && <Text style={styles.smallCardSub}>From ₹{crockeryPrice}</Text>}
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage
@@ -138,7 +147,7 @@ export default function FestiveBentoGrid() {
           >
             <View>
               <Text style={styles.smallCardTitle}>Storage</Text>
-              <Text style={styles.smallCardSub}>From ₹119</Text>
+              {storagePrice != null && <Text style={styles.smallCardSub}>From ₹{storagePrice}</Text>}
             </View>
             <View style={styles.smallImageWrap}>
               <RemoteImage

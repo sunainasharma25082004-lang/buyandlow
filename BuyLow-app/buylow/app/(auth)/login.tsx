@@ -21,6 +21,7 @@ import { Ionicons, Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
+import { ENABLE_GOOGLE_LOGIN } from '../../config/google';
 
 const { width } = Dimensions.get('window');
 
@@ -113,7 +114,7 @@ export default function LoginScreen() {
               </View>
             ) : null}
 
-            <GoogleSignInButton onSuccess={handleGoogle} disabled={loading} />
+            {ENABLE_GOOGLE_LOGIN && <GoogleSignInButton onSuccess={handleGoogle} disabled={loading} />}
 
             {Platform.OS === 'ios' && (
               <TouchableOpacity
