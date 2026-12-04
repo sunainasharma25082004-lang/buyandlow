@@ -250,6 +250,25 @@ export const addProductReview = (
     body: JSON.stringify({ rating, comment, images }),
   });
 
+export const reportReview = (
+  reviewId: string,
+  reason: string,
+  token: string,
+  details = '',
+) =>
+  request<any>(`/products/reviews/${reviewId}/report`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ reason, details }),
+  });
+
+export const blockReviewUser = (userId: string, token: string) =>
+  request<any>('/products/reviews/block-user', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ userId }),
+  });
+
 export type CallbackRequestPayload = {
   name: string;
   email?: string;

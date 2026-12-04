@@ -56,6 +56,7 @@ export default function CheckoutScreen() {
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('Zirakpur');
   const [postalCode, setPostalCode] = useState('');
+  const [formError, setFormError] = useState('');
   const country = t('checkout.country');
   const [phone, setPhone] = useState('');
   const [selectedAddressId, setSelectedAddressId] = useState<string | null>(null);
@@ -101,6 +102,11 @@ export default function CheckoutScreen() {
     setLocationPreview(null);
     applyAddress(addr, { setAddress, setCity, setPostalCode, setPhone });
   };
+
+  // Show the Zirakpur-only message as soon as a full PIN outside the area is typed
+  const trimmedPin = postalCode.trim();
+  const pinOutsideArea =
+    /^[0-9]{6}$/.test(trimmedPin) && !DELIVERY_CONFIG.allowedPincodes.includes(trimmedPin);
 
   const shippingPrice = getShippingPrice(cartTotal);
   const grandTotal = cartTotal + shippingPrice;
@@ -178,12 +184,21 @@ export default function CheckoutScreen() {
     }
     const cleanPhone = phone.replace(/\D/g, '').slice(-10);
     const cleanPostal = postalCode.trim();
-    if (!address.trim() || !city.trim() || cleanPostal.length !== 6 || !/^\d{6}$/.test(cleanPostal) || cleanPhone.length < 10) {
-      Alert.alert(t('common.error'), 'Please fill in a valid full address, a 6-digit PIN code, and a 10-digit mobile number.');
+    setFormError('');
+    if (!address.trim() || !city.trim() || cleanPostal.length !== 6 || !/^[0-9]{6}$/.test(cleanPostal) || cleanPhone.length < 10) {
+      const msg = 'Please fill in a valid full address, a 6-digit PIN code, and a 10-digit mobile number.';
+      setFormError(msg);
+      Alert.alert(t('common.error'), msg);
+      return;
+    }
+    if (!DELIVERY_CONFIG.allowedPincodes.includes(cleanPostal)) {
+      setFormError(DELIVERY_CONFIG.outsideAreaMessage);
+      Alert.alert('Delivery only in Zirakpur', DELIVERY_CONFIG.outsideAreaMessage);
       return;
     }
     if (!isDeliveryAllowed(city, cleanPostal)) {
-      Alert.alert('Delivery Restricted', DELIVERY_CONFIG.errorMessage);
+      setFormError(DELIVERY_CONFIG.errorMessage);
+      Alert.alert('Delivery only in Zirakpur', DELIVERY_CONFIG.errorMessage);
       return;
     }
     if (!token) {
@@ -392,11 +407,21 @@ export default function CheckoutScreen() {
                     keyboardType="numeric"
                     maxLength={6}
                     value={postalCode}
-                    onChangeText={setPostalCode}
+                    onChangeText={(v) => {
+                      setPostalCode(v);
+                      setFormError('');
+                    }}
                   />
                 </View>
               </View>
             </View>
+
+            {pinOutsideArea ? (
+              <View style={styles.pinErrorBox}>
+                <Ionicons name="alert-circle" size={16} color="#B91C1C" />
+                <Text style={styles.pinErrorText}>{DELIVERY_CONFIG.outsideAreaMessage}</Text>
+              </View>
+            ) : null}
 
             <Text style={styles.label}>{t('common.phone')}</Text>
             <View style={styles.inputContainer}>
@@ -470,6 +495,13 @@ export default function CheckoutScreen() {
             </View>
           </View>
 
+          {formError ? (
+            <View style={styles.pinErrorBox}>
+              <Ionicons name="alert-circle" size={16} color="#B91C1C" />
+              <Text style={styles.pinErrorText}>{formError}</Text>
+            </View>
+          ) : null}
+
           {/* Place Order CTA Button */}
           <TouchableOpacity
             style={styles.button}
@@ -520,6 +552,24 @@ export default function CheckoutScreen() {
 }
 
 const styles = StyleSheet.create({
+  pinErrorBox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+    backgroundColor: '#FEF2F2',
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    borderRadius: 10,
+    padding: 10,
+    marginTop: 8,
+    marginBottom: 8,
+  },
+  pinErrorText: {
+    flex: 1,
+    fontSize: 12.5,
+    color: '#B91C1C',
+    fontWeight: '600',
+  },
   loginGate: {
     flex: 1,
     alignItems: 'center',

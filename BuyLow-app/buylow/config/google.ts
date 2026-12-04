@@ -4,6 +4,9 @@ import { makeRedirectUri } from 'expo-auth-session';
 // Set to true to show "Continue with Google" on all screens again.
 export const ENABLE_GOOGLE_LOGIN = false;
 
+// Sign in with Apple is not implemented yet; keep the placeholder button hidden.
+export const ENABLE_APPLE_LOGIN = false;
+
 const trimTrailingSlash = (value: string) => value.replace(/\/+$/, '');
 
 const isLanHost = (host: string) =>

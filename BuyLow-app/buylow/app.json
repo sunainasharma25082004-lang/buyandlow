@@ -12,10 +12,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.buylowindia.ecommerce",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "BuyLow uses your location to automatically fill your delivery address.",
-        "NSCameraUsageDescription": "BuyLow needs access to your camera to take photos for product reviews.",
-        "NSPhotoLibraryUsageDescription": "BuyLow needs access to your photo library to select photos for product reviews.",
-        "NSPhotoLibraryAddUsageDescription": "BuyLow needs access to save photos to your library.",
+        "NSLocationWhenInUseUsageDescription": "BuyLow uses your location only when you choose to use your current location for a delivery address (at checkout or in saved addresses), to fill in the address and check that we deliver there (Zirakpur only).",
+        "NSCameraUsageDescription": "BuyLow uses your camera only when you choose to take a photo to attach to a product review you are writing.",
+        "NSPhotoLibraryUsageDescription": "BuyLow accesses your photo library only when you choose photos to attach to a product review you are writing.",
         "ITSAppUsesNonExemptEncryption": false,
         "LSApplicationQueriesSchemes": [
           "upi",
@@ -27,7 +26,8 @@
           "mobikwik",
           "amazonpay"
         ]
-      }
+      },
+      "buildNumber": "3"
     },
     "android": {
       "versionCode": 7,
@@ -52,14 +52,15 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow BuyLow to access your photos for product reviews.",
-          "cameraPermission": "Allow BuyLow to use your camera for product review photos."
+          "photosPermission": "BuyLow accesses your photo library only when you choose photos to attach to a product review you are writing.",
+          "cameraPermission": "BuyLow uses your camera only when you choose to take a photo to attach to a product review you are writing.",
+          "microphonePermission": false
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow BuyLow to use your live location to fill your delivery address automatically."
+          "locationWhenInUsePermission": "BuyLow uses your location only when you choose to use your current location for a delivery address (at checkout or in saved addresses), to fill in the address and check that we deliver there (Zirakpur only)."
         }
       ],
       "expo-router",

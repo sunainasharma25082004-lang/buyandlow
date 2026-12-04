@@ -2,6 +2,9 @@ import express from 'express';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
+import Review from '../models/Review.js';
+import ReviewReport from '../models/ReviewReport.js';
+import { recalculateProductRating } from '../utils/reviews.js';
 import { protect, getJwtSecret } from '../middleware/authMiddleware.js';
 import { authLimiter } from '../middleware/rateLimiter.js';
 import asyncHandler from '../utils/asyncHandler.js';
@@ -360,6 +363,18 @@ router.delete('/profile', protect, asyncHandler(async (req, res) => {
     }
     return res.json({ success: true, message: 'Account deleted' });
   }
+
+  // Remove the user's reviews (and reports on/by them) along with the account
+  const userReviews = await Review.find({ user: req.user._id }).select('_id product');
+  if (userReviews.length > 0) {
+    await ReviewReport.deleteMany({ review: { $in: userReviews.map((r) => r._id) } });
+    await Review.deleteMany({ user: req.user._id });
+    // Keep ObjectIds (the rating aggregate matches on ObjectId, not string)
+    const productIds = [...new Map(userReviews.map((r) => [String(r.product), r.product])).values()];
+    await Promise.all(productIds.map((id) => recalculateProductRating(id)));
+  }
+  await ReviewReport.deleteMany({ reporter: req.user._id });
+  await User.updateMany({ blockedUsers: req.user._id }, { $pull: { blockedUsers: req.user._id } });
 
   await User.findByIdAndDelete(req.user._id);
   res.json({ success: true, message: 'Account deleted successfully' });

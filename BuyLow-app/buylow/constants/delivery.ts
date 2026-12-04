@@ -3,6 +3,8 @@ export const DELIVERY_CONFIG = {
   allowedCities: ['zirakpur'],
   allowedPincodes: ['140603', '140604'],
   errorMessage: 'Sorry, we currently deliver only in Zirakpur (PIN codes 140603, 140604).',
+  outsideAreaMessage:
+    'This PIN code is outside our delivery area. We currently deliver only in Zirakpur (PIN 140603, 140604).',
 };
 
 /**

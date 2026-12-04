@@ -35,6 +35,8 @@ export const deleteCategory = (id) => API.delete(`/admin/categories/${id}`);
 export const getReviews = () => API.get('/admin/reviews');
 export const updateReview = (id, data) => API.put(`/admin/reviews/${id}`, data);
 export const deleteReview = (id) => API.delete(`/admin/reviews/${id}`);
+export const getReviewReports = () => API.get('/admin/review-reports');
+export const dismissReviewReport = (id) => API.delete(`/admin/review-reports/${id}`);
 
 export const getAppBanners = () => API.get('/admin/app-banners');
 export const createAppBanner = (data) => API.post('/admin/app-banners', data);

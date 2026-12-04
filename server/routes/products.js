@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import Product from '../models/Product.js';
 import Category from '../models/Category.js';
 import Review from '../models/Review.js';
+import ReviewReport, { REPORT_REASONS } from '../models/ReviewReport.js';
 import User from '../models/User.js';
 import { products as staticProducts } from '../data/products.js';
 import { protect, getJwtSecret } from '../middleware/authMiddleware.js';
@@ -357,10 +358,21 @@ router.get('/:id/reviews', asyncHandler(async (req, res) => {
       try {
         const token = req.headers.authorization.split(' ')[1];
         const decoded = jwt.verify(token, getJwtSecret());
-        const user = await User.findById(decoded.id).select('name');
+        const user = await User.findById(decoded.id).select('name blockedUsers');
         if (user) {
           userReview = await Review.findOne({ user: user._id, product: productId });
           canReview = true;
+
+          // Hide reviews this user reported and reviews from users they blocked
+          const reported = await ReviewReport.find({
+            reporter: user._id,
+            review: { $in: reviews.map((r) => r._id) },
+          }).select('review');
+          const hiddenReviewIds = new Set(reported.map((r) => String(r.review)));
+          const blocked = new Set((user.blockedUsers || []).map(String));
+          reviews = reviews.filter(
+            (r) => !hiddenReviewIds.has(String(r._id)) && !blocked.has(String(r.user)),
+          );
         }
       } catch {
         // ignore
@@ -381,6 +393,56 @@ router.get('/:id/reviews', asyncHandler(async (req, res) => {
     userReview,
     canReview,
   });
+}));
+
+// Report a review (user-generated content moderation). The review is hidden for the reporter.
+router.post('/reviews/:reviewId/report', protect, asyncHandler(async (req, res) => {
+  const reason = String(req.body?.reason || '');
+  const details = String(req.body?.details || '').trim().slice(0, 500);
+
+  if (!REPORT_REASONS.includes(reason)) {
+    return res.status(400).json({ success: false, message: 'Invalid report reason', reasons: REPORT_REASONS });
+  }
+  if (!global.isDbConnected) {
+    return res.status(503).json({ success: false, message: 'Database unavailable' });
+  }
+  if (!mongoose.Types.ObjectId.isValid(req.params.reviewId)) {
+    return res.status(404).json({ success: false, message: 'Review not found' });
+  }
+
+  const review = await Review.findById(req.params.reviewId).select('_id user');
+  if (!review) {
+    return res.status(404).json({ success: false, message: 'Review not found' });
+  }
+  if (String(review.user) === String(req.user._id)) {
+    return res.status(400).json({ success: false, message: 'You cannot report your own review' });
+  }
+
+  await ReviewReport.findOneAndUpdate(
+    { review: review._id, reporter: req.user._id },
+    { reason, details },
+    { upsert: true, new: true, setDefaultsOnInsert: true },
+  );
+
+  res.status(201).json({ success: true, message: 'Report received. This review is now hidden for you.' });
+}));
+
+// Block a reviewer: all of their reviews are hidden for the current user.
+router.post('/reviews/block-user', protect, asyncHandler(async (req, res) => {
+  const blockedId = String(req.body?.userId || '');
+
+  if (!global.isDbConnected) {
+    return res.status(503).json({ success: false, message: 'Database unavailable' });
+  }
+  if (!mongoose.Types.ObjectId.isValid(blockedId)) {
+    return res.status(400).json({ success: false, message: 'Invalid user' });
+  }
+  if (blockedId === String(req.user._id)) {
+    return res.status(400).json({ success: false, message: 'You cannot block yourself' });
+  }
+
+  await User.findByIdAndUpdate(req.user._id, { $addToSet: { blockedUsers: blockedId } });
+  res.json({ success: true, message: 'User blocked. Their reviews are now hidden for you.' });
 }));
 
 router.post('/:id/reviews', protect, asyncHandler(async (req, res) => {

@@ -11,6 +11,7 @@ const links = [
   { to: '/app-banners', label: 'App Home Banners', icon: '📱' },
   { to: '/orders', label: 'Orders & Transactions', icon: '💳' },
   { to: '/reviews', label: 'Reviews', icon: '⭐' },
+  { to: '/reported-reviews', label: 'Reported Reviews', icon: '🚩' },
   { to: '/callbacks', label: 'Support Requests', icon: '📞' },
 ];
 

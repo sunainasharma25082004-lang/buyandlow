@@ -30,7 +30,10 @@ import {
   getProductReviews,
   addProductReview,
   uploadReviewImage,
+  reportReview,
+  blockReviewUser,
 } from '../../services/api';
+import ReviewReportSheet, { type ReportReason } from '../../components/ReviewReportSheet';
 import ProductRail from '../../components/home/ProductRail';
 import { SCREEN_WIDTH } from '../../utils/responsive';
 import { Product } from '../../types/api';
@@ -64,6 +67,8 @@ export default function ProductDetailScreen() {
   const [error, setError] = useState('');
 
   const [reviews, setReviews] = useState<any[]>([]);
+  const [reportTarget, setReportTarget] = useState<any | null>(null);
+  const [reportSubmitting, setReportSubmitting] = useState(false);
   const [averageRating, setAverageRating] = useState(0);
   const [totalReviews, setTotalReviews] = useState(0);
   const [userReview, setUserReview] = useState<any | null>(null);
@@ -197,6 +202,76 @@ export default function ProductDetailScreen() {
     } catch (error) {
       console.error(error);
     }
+  };
+
+  const getReviewUserId = (rev: any) =>
+    String(typeof rev?.user === 'object' && rev?.user ? rev.user._id : rev?.user || '');
+
+  const promptLoginForModeration = () => {
+    Alert.alert(t('auth.loginRequired'), t('product.loginToReport'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.login'),
+        onPress: () =>
+          router.push({
+            pathname: '/(auth)/login',
+            params: { returnTo: `/product/${product?._id}` },
+          }),
+      },
+    ]);
+  };
+
+  const handleReportPress = (rev: any) => {
+    if (!user || !token) {
+      promptLoginForModeration();
+      return;
+    }
+    setReportTarget(rev);
+  };
+
+  const submitReport = async (reason: ReportReason) => {
+    if (!reportTarget || !token) return;
+    setReportSubmitting(true);
+    try {
+      await reportReview(reportTarget._id, reason, token);
+      const hiddenId = reportTarget._id;
+      setReviews((prev) => prev.filter((r) => r._id !== hiddenId));
+      setReportTarget(null);
+      Alert.alert(t('product.reportTitle'), t('product.reportThanks'));
+    } catch (e: any) {
+      Alert.alert(t('common.error'), e?.message || t('product.reportFailed'));
+    } finally {
+      setReportSubmitting(false);
+    }
+  };
+
+  const handleBlockPress = (rev: any) => {
+    if (!user || !token) {
+      promptLoginForModeration();
+      return;
+    }
+    const blockedId = getReviewUserId(rev);
+    if (!blockedId) return;
+    Alert.alert(
+      t('product.blockTitle'),
+      t('product.blockMessage', { name: rev.userName || t('product.verifiedBuyer') }),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        {
+          text: t('product.blockConfirm'),
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await blockReviewUser(blockedId, token);
+              setReviews((prev) => prev.filter((r) => getReviewUserId(r) !== blockedId));
+              triggerToast(t('product.blockedDone'));
+            } catch (e: any) {
+              Alert.alert(t('common.error'), e?.message || t('product.reportFailed'));
+            }
+          },
+        },
+      ],
+    );
   };
 
   const handleWishlist = async () => {
@@ -778,19 +853,48 @@ export default function ProductDetailScreen() {
                     </View>
                     <Text style={styles.reviewText}>{rev.comment}</Text>
                     <ReviewPhotos images={rev.images} />
-                    <Text style={styles.reviewDate}>
-                      {new Date(rev.createdAt).toLocaleDateString('en-IN', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric',
-                      })}
-                    </Text>
+                    <View style={styles.reviewFooter}>
+                      <Text style={styles.reviewDate}>
+                        {new Date(rev.createdAt).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
+                      </Text>
+                      {getReviewUserId(rev) !== String(user?._id || '') ? (
+                        <View style={styles.reviewModRow}>
+                          <TouchableOpacity
+                            onPress={() => handleReportPress(rev)}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                            style={styles.reviewModBtn}
+                          >
+                            <Feather name="flag" size={11} color="#64748B" />
+                            <Text style={styles.reviewModText}>{t('product.report')}</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            onPress={() => handleBlockPress(rev)}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                            style={styles.reviewModBtn}
+                          >
+                            <Feather name="slash" size={11} color="#64748B" />
+                            <Text style={styles.reviewModText}>{t('product.blockUser')}</Text>
+                          </TouchableOpacity>
+                        </View>
+                      ) : null}
+                    </View>
                   </View>
                 ))
             )}
           </View>
         </View>
       </ScrollView>
+
+      <ReviewReportSheet
+        visible={Boolean(reportTarget)}
+        submitting={reportSubmitting}
+        onSelect={submitReport}
+        onClose={() => setReportTarget(null)}
+      />
 
       {/* Floating Sticky Bottom Action Bar */}
       <SafeAreaView edges={['bottom']} style={styles.bottomBarWrap}>
@@ -1469,6 +1573,26 @@ const styles = StyleSheet.create({
   reviewDate: {
     fontSize: 10,
     color: '#94A3B8',
+  },
+  reviewFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  reviewModRow: {
+    flexDirection: 'row',
+    gap: 14,
+  },
+  reviewModBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  reviewModText: {
+    fontSize: 11,
+    color: '#64748B',
+    fontWeight: '600',
   },
   reviewPhotosRow: {
     marginTop: 6,

@@ -18,7 +18,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { Colors, Shadows, Gradients } from '../../constants/colors';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
-import { ENABLE_GOOGLE_LOGIN } from '../../config/google';
+import { ENABLE_APPLE_LOGIN, ENABLE_GOOGLE_LOGIN } from '../../config/google';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -198,7 +198,7 @@ export default function RegisterScreen() {
 
             {ENABLE_GOOGLE_LOGIN && <GoogleSignInButton onSuccess={handleGoogle} disabled={loading} />}
 
-            {Platform.OS === 'ios' && (
+            {ENABLE_APPLE_LOGIN && Platform.OS === 'ios' && (
               <TouchableOpacity
                 style={styles.appleButton}
                 onPress={() => {
@@ -214,11 +214,13 @@ export default function RegisterScreen() {
               </TouchableOpacity>
             )}
 
-            <View style={styles.dividerRow}>
-              <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>{t('auth.orUseEmail')}</Text>
-              <View style={styles.dividerLine} />
-            </View>
+            {(ENABLE_GOOGLE_LOGIN || (ENABLE_APPLE_LOGIN && Platform.OS === 'ios')) && (
+              <View style={styles.dividerRow}>
+                <View style={styles.dividerLine} />
+                <Text style={styles.dividerText}>{t('auth.orUseEmail')}</Text>
+                <View style={styles.dividerLine} />
+              </View>
+            )}
 
             <FormField
               label={t('auth.nameLabel')}

@@ -79,7 +79,7 @@ export default function BestOffers() {
           </TouchableOpacity>
         </View>
 
-        {/* Card 3: Secure Payments & COD */}
+        {/* Card 3: Secure Payments */}
         <View style={[styles.offerCard, styles.cardAmber]}>
           <View style={styles.topBadgeRow}>
             <View style={[styles.pillTag, styles.pillTagAmber]}>

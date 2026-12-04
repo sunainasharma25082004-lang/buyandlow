@@ -5,6 +5,7 @@ import Category from '../models/Category.js';
 import User from '../models/User.js';
 import Order from '../models/Order.js';
 import Review from '../models/Review.js';
+import ReviewReport from '../models/ReviewReport.js';
 import CallbackRequest from '../models/CallbackRequest.js';
 import AppBanner from '../models/AppBanner.js';
 import {
@@ -975,9 +976,45 @@ router.delete('/reviews/:id', protect, admin, asyncHandler(async (req, res) => {
 
   const productId = review.product;
   await review.deleteOne();
+  await ReviewReport.deleteMany({ review: review._id });
   await recalculateProductRating(productId);
 
   res.json({ success: true, message: 'Review deleted' });
+}));
+
+// Reported reviews (user-generated content moderation)
+router.get('/review-reports', protect, admin, asyncHandler(async (req, res) => {
+  if (!global.isDbConnected) {
+    return res.status(503).json({ success: false, message: 'Database unavailable' });
+  }
+
+  const reports = await ReviewReport.find()
+    .sort({ createdAt: -1 })
+    .populate({
+      path: 'review',
+      select: 'comment rating userName images product user createdAt',
+      populate: [
+        { path: 'product', select: 'name image' },
+        { path: 'user', select: 'name email' },
+      ],
+    })
+    .populate('reporter', 'name email');
+
+  res.json(reports);
+}));
+
+// Dismiss a report without deleting the review
+router.delete('/review-reports/:id', protect, admin, asyncHandler(async (req, res) => {
+  if (!global.isDbConnected) {
+    return res.status(503).json({ success: false, message: 'Database unavailable' });
+  }
+
+  const report = await ReviewReport.findById(req.params.id);
+  if (!report) {
+    return res.status(404).json({ success: false, message: 'Report not found' });
+  }
+  await report.deleteOne();
+  res.json({ success: true, message: 'Report dismissed' });
 }));
 
 router.get('/callbacks', protect, admin, asyncHandler(async (req, res) => {
