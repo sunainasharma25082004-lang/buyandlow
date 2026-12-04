@@ -16,8 +16,13 @@ No account is needed to browse, search or add items to the cart. An account is n
 
 Demo account:
 
-- Email: `DEMO_EMAIL_HERE`
-- Password: `DEMO_PASSWORD_HERE`
+- Email: `appreview@buylowindia.com`
+- Password: entered in App Store Connect (App Review Information, Sign-in information). It is kept locally in `store-submission/demo-credentials.local.md`, which is not in git.
+
+Products that already have reviews from another user (for testing Report and Block user):
+
+- Real Crest SC-303 2L Glass Electric Kettle 1500W
+- MEGASTAR - Glass Tumbler
 
 Main flows to try:
 
@@ -27,7 +32,7 @@ Main flows to try:
 4. **Checkout:** tap Checkout. If you are not logged in, the app shows "Please login to place your order" with a Login button. Log in with the demo account and you return to checkout with the same cart.
 5. **Delivery area:** at checkout enter PIN `140603` (accepted). Enter any other PIN, for example `110001`, and a message says delivery is only available in Zirakpur (PIN 140603, 140604).
 6. **Payment:** "Place order" opens Razorpay checkout. In review builds, please stop at the Razorpay screen. A real payment is needed to finish an order.
-7. **Reviews (user-generated content):** open a product with reviews. Under each review from another user there are two links:
+7. **Reviews (user-generated content):** open one of the two products listed above (search 'Real Crest' or 'Glass Tumbler'). Under each review from another user there are two links:
    - **Report:** pick a reason (spam, offensive, harassment, false information, other). The report is saved on our server and the review is hidden for you right away. Reports appear in our admin panel under "Reported Reviews", where staff delete the review or dismiss the report.
    - **Block user:** confirm, and all reviews from that person are hidden for you.
 8. **Delete account:** Account tab › "Delete Account & Data" at the bottom › confirm "Delete Forever". The account, saved addresses, cart, wishlist and that user's reviews are deleted from our server, and you are logged out.
