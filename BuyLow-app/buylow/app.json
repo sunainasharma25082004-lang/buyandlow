@@ -9,7 +9,7 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.buylowindia.ecommerce",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "BuyLow uses your location only when you choose to use your current location for a delivery address (at checkout or in saved addresses), to fill in the address and check that we deliver there (Zirakpur only).",
@@ -27,7 +27,7 @@
           "amazonpay"
         ]
       },
-      "buildNumber": "3"
+      "buildNumber": "4"
     },
     "android": {
       "versionCode": 7,
