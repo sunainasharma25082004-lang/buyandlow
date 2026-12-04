@@ -139,9 +139,11 @@ router.get('/', asyncHandler(async (req, res) => {
       catDoc = await Category.findById(rawVal);
     }
     if (!catDoc && rawVal) {
+      // Look up by name/title only. Putting a category *name* (e.g. "Electronics") in an
+      // _id clause makes Mongoose throw a CastError (400) and the category screen shows nothing.
+      // Valid ObjectIds are already handled by findById above.
       catDoc = await Category.findOne({
         $or: [
-          { _id: rawVal },
           { name: new RegExp(`^${escapeRegex(rawVal)}$`, 'i') },
           { title: new RegExp(`^${escapeRegex(rawVal)}$`, 'i') },
         ],
