@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { forwardRef, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -11,7 +11,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Dimensions,
+  useWindowDimensions,
+  type TextInputProps,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useAuth } from '../../context/AuthContext';
@@ -24,12 +25,12 @@ import { Ionicons, Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 
-const { width } = Dimensions.get('window');
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const INPUT_BG = '#E8F1FB';
 
 type FieldProps = {
+  inputKey: string;
   label: string;
   icon: keyof typeof Feather.glyphMap;
   value: string;
@@ -39,25 +40,37 @@ type FieldProps = {
   secureTextEntry?: boolean;
   keyboardType?: 'default' | 'email-address';
   autoCapitalize?: 'none' | 'words';
+  autoComplete?: TextInputProps['autoComplete'];
+  textContentType?: TextInputProps['textContentType'];
+  spellCheck?: boolean;
   returnKeyType?: 'next' | 'done';
+  submitBehavior?: TextInputProps['submitBehavior'];
   onSubmitEditing?: () => void;
   trailing?: React.ReactNode;
 };
 
-function FormField({
-  label,
-  icon,
-  value,
-  onChangeText,
-  placeholder,
-  editable = true,
-  secureTextEntry,
-  keyboardType = 'default',
-  autoCapitalize = 'none',
-  returnKeyType = 'next',
-  onSubmitEditing,
-  trailing,
-}: FieldProps) {
+const FormField = forwardRef<TextInput, FieldProps>(function FormField(
+  {
+    inputKey,
+    label,
+    icon,
+    value,
+    onChangeText,
+    placeholder,
+    editable = true,
+    secureTextEntry,
+    keyboardType = 'default',
+    autoCapitalize = 'none',
+    autoComplete,
+    textContentType,
+    spellCheck = false,
+    returnKeyType = 'next',
+    submitBehavior,
+    onSubmitEditing,
+    trailing,
+  },
+  ref,
+) {
   return (
     <View style={styles.fieldBlock}>
       <View style={styles.labelRow}>
@@ -68,6 +81,8 @@ function FormField({
         {trailing}
       </View>
       <TextInput
+        key={inputKey}
+        ref={ref}
         style={styles.input}
         placeholder={placeholder}
         placeholderTextColor={Colors.textLight}
@@ -78,16 +93,25 @@ function FormField({
         keyboardType={keyboardType}
         autoCapitalize={autoCapitalize}
         autoCorrect={false}
+        spellCheck={spellCheck}
+        autoComplete={autoComplete}
+        textContentType={textContentType}
         returnKeyType={returnKeyType}
+        submitBehavior={submitBehavior}
         onSubmitEditing={onSubmitEditing}
+        accessibilityLabel={label}
         underlineColorAndroid="transparent"
         selectionColor={Colors.primary}
       />
     </View>
   );
-}
+});
 
 export default function RegisterScreen() {
+  const { width } = useWindowDimensions();
+  const nameRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -101,7 +125,23 @@ export default function RegisterScreen() {
 
   const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
 
+  const blurInputs = () => {
+    nameRef.current?.blur();
+    emailRef.current?.blur();
+    passwordRef.current?.blur();
+  };
+
+  const handleBack = () => {
+    blurInputs();
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)');
+    }
+  };
+
   const goAfterAuth = () => {
+    blurInputs();
     if (returnTo) {
       router.replace(decodeURIComponent(returnTo) as any);
     } else if (router.canGoBack()) {
@@ -134,6 +174,7 @@ export default function RegisterScreen() {
       setError(t('auth.passwordMin'));
       return;
     }
+    blurInputs();
     Keyboard.dismiss();
     setLoading(true);
     setError('');
@@ -169,19 +210,23 @@ export default function RegisterScreen() {
       >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
-          keyboardShouldPersistTaps="always"
+          keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           showsVerticalScrollIndicator={false}
-          bounces={false}
         >
-          <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={handleBack}
+            accessibilityRole="button"
+            accessibilityLabel={t('common.goBack')}
+          >
             <Ionicons name="arrow-back" size={22} color={Colors.white} />
           </TouchableOpacity>
 
           <View style={styles.hero}>
             <Image
               source={require('../../assets/images/logo.png')}
-              style={styles.logo}
+              style={[styles.logo, { width: Math.min(width * 0.42, 210) }]}
               contentFit="contain"
             />
             <Text style={styles.heroTitle}>{t('auth.joinTitle')}</Text>
@@ -189,6 +234,7 @@ export default function RegisterScreen() {
           </View>
 
           <View style={styles.formCard}>
+            <View style={styles.formInner}>
             {error ? (
               <View style={styles.errorBox}>
                 <Ionicons name="alert-circle" size={18} color={Colors.error} />
@@ -223,39 +269,62 @@ export default function RegisterScreen() {
             )}
 
             <FormField
+              ref={nameRef}
+              inputKey="register-name-input"
               label={t('auth.nameLabel')}
               icon="user"
               value={name}
               onChangeText={setName}
               placeholder={t('auth.namePlaceholder')}
               autoCapitalize="words"
+              autoComplete="name"
+              textContentType="name"
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => emailRef.current?.focus()}
               editable={!loading}
             />
 
             <FormField
+              ref={emailRef}
+              inputKey="register-email-input"
               label={t('auth.emailLabel')}
               icon="mail"
               value={email}
               onChangeText={setEmail}
               placeholder={t('auth.emailPlaceholder')}
               keyboardType="email-address"
+              autoComplete="email"
+              textContentType="emailAddress"
+              spellCheck={false}
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => passwordRef.current?.focus()}
               editable={!loading}
             />
 
             <FormField
+              ref={passwordRef}
+              inputKey="register-password-input"
               label={t('auth.passwordLabel')}
               icon="lock"
               value={password}
               onChangeText={setPassword}
               placeholder={t('auth.passwordPlaceholder')}
               secureTextEntry={!showPassword}
+              autoComplete="new-password"
+              textContentType="newPassword"
+              spellCheck={false}
               returnKeyType="done"
               onSubmitEditing={handleRegister}
               editable={!loading}
               trailing={
                 <TouchableOpacity
                   onPress={() => setShowPassword((prev) => !prev)}
+                  disabled={loading}
                   hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  accessibilityRole="button"
+                  accessibilityLabel={showPassword ? t('auth.hide') : t('auth.show')}
                 >
                   <Text style={styles.showHide}>{showPassword ? t('auth.hide') : t('auth.show')}</Text>
                 </TouchableOpacity>
@@ -281,11 +350,21 @@ export default function RegisterScreen() {
                 )}
               </LinearGradient>
             </TouchableOpacity>
+            </View>
           </View>
 
           <View style={styles.footer}>
             <Text style={styles.footerText}>{t('auth.hasAccount')}</Text>
-            <TouchableOpacity onPress={() => router.push('/(auth)/login')}>
+            <TouchableOpacity
+              onPress={() => {
+                blurInputs();
+                if (returnTo) {
+                  router.replace({ pathname: '/(auth)/login', params: { returnTo } });
+                } else {
+                  router.push('/(auth)/login');
+                }
+              }}
+            >
               <Text style={styles.footerLink}>{t('auth.logIn')}</Text>
             </TouchableOpacity>
           </View>
@@ -320,7 +399,6 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   logo: {
-    width: width * 0.42,
     height: 52,
     marginBottom: 14,
   },
@@ -345,6 +423,11 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
     minHeight: 420,
     ...Shadows.large,
+  },
+  formInner: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
   },
   errorBox: {
     flexDirection: 'row',
@@ -411,8 +494,10 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
+    paddingVertical: 0,
     fontSize: 16,
     color: Colors.text,
+    textAlignVertical: 'center',
   },
   button: {
     borderRadius: 14,

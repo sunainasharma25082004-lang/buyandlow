@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
+  Pressable,
   StyleSheet,
   ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Dimensions,
+  useWindowDimensions,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useAuth } from '../../context/AuthContext';
@@ -23,9 +24,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import GoogleSignInButton from '../../components/GoogleSignInButton';
 import { ENABLE_APPLE_LOGIN, ENABLE_GOOGLE_LOGIN } from '../../config/google';
 
-const { width } = Dimensions.get('window');
-
 export default function LoginScreen() {
+  const { width } = useWindowDimensions();
+  const emailRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -39,7 +41,22 @@ export default function LoginScreen() {
   const { login, loginWithGoogle } = useAuth();
   const { t } = useLanguage();
 
+  const blurInputs = () => {
+    emailRef.current?.blur();
+    passwordRef.current?.blur();
+  };
+
+  const handleBack = () => {
+    blurInputs();
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace('/(tabs)');
+    }
+  };
+
   const goAfterAuth = () => {
+    blurInputs();
     if (returnTo) {
       router.replace(decodeURIComponent(returnTo) as any);
     } else if (router.canGoBack()) {
@@ -54,6 +71,7 @@ export default function LoginScreen() {
       setError(t('auth.enterEmailPassword'));
       return;
     }
+    blurInputs();
     setLoading(true);
     setError('');
     try {
@@ -85,11 +103,16 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           showsVerticalScrollIndicator={false}
-          bounces={false}
         >
           {/* Header Bar */}
           <View style={styles.topBar}>
-            <TouchableOpacity style={styles.backButton} onPress={() => router.back()} activeOpacity={0.7}>
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={handleBack}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.goBack')}
+            >
               <Ionicons name="arrow-back" size={22} color={Colors.white} />
             </TouchableOpacity>
           </View>
@@ -98,7 +121,7 @@ export default function LoginScreen() {
           <View style={styles.hero}>
             <Image
               source={require('../../assets/images/logo.png')}
-              style={styles.logo}
+              style={[styles.logo, { width: Math.min(width * 0.44, 220) }]}
               contentFit="contain"
             />
             <Text style={styles.heroTitle}>{t('auth.welcomeBack')}</Text>
@@ -107,6 +130,7 @@ export default function LoginScreen() {
 
           {/* White Form Card */}
           <View style={styles.formCard}>
+            <View style={styles.formInner}>
             {error ? (
               <View style={styles.errorBox}>
                 <Ionicons name="alert-circle" size={18} color={Colors.error} />
@@ -142,10 +166,17 @@ export default function LoginScreen() {
 
             <Text style={styles.label}>{t('auth.emailLabel')}</Text>
             <View style={[styles.inputContainer, emailFocused && styles.inputFocused]}>
-              <View style={styles.leadingIcon} pointerEvents="none">
+              <Pressable
+                style={styles.leadingIcon}
+                onPress={() => emailRef.current?.focus()}
+                hitSlop={8}
+                accessible={false}
+              >
                 <Feather name="mail" size={18} color={emailFocused ? Colors.primary : '#94A3B8'} />
-              </View>
+              </Pressable>
               <TextInput
+                key="login-email-input"
+                ref={emailRef}
                 style={styles.input}
                 placeholder={t('auth.emailPlaceholder')}
                 placeholderTextColor={Colors.textLight}
@@ -154,21 +185,35 @@ export default function LoginScreen() {
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
+                spellCheck={false}
                 autoComplete="email"
+                textContentType="emailAddress"
+                returnKeyType="next"
+                submitBehavior="submit"
+                onSubmitEditing={() => passwordRef.current?.focus()}
                 onFocus={() => setEmailFocused(true)}
                 onBlur={() => setEmailFocused(false)}
                 editable={!loading}
+                accessibilityLabel={t('auth.emailLabel')}
+                selectionColor={Colors.primary}
                 underlineColorAndroid="transparent"
               />
             </View>
 
             <Text style={styles.label}>{t('auth.passwordLabel')}</Text>
             <View style={[styles.inputContainer, passwordFocused && styles.inputFocused]}>
-              <View style={styles.leadingIcon} pointerEvents="none">
+              <Pressable
+                style={styles.leadingIcon}
+                onPress={() => passwordRef.current?.focus()}
+                hitSlop={8}
+                accessible={false}
+              >
                 <Feather name="lock" size={18} color={passwordFocused ? Colors.primary : '#94A3B8'} />
-              </View>
+              </Pressable>
               <TextInput
-                style={[styles.input, styles.inputWithTrailing]}
+                key="login-password-input"
+                ref={passwordRef}
+                style={styles.input}
                 placeholder={t('auth.passwordPlaceholder')}
                 placeholderTextColor={Colors.textLight}
                 value={password}
@@ -176,16 +221,25 @@ export default function LoginScreen() {
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
                 autoCorrect={false}
-                autoComplete="password"
+                spellCheck={false}
+                autoComplete="current-password"
+                textContentType="password"
+                returnKeyType="done"
+                onSubmitEditing={handleLogin}
                 onFocus={() => setPasswordFocused(true)}
                 onBlur={() => setPasswordFocused(false)}
                 editable={!loading}
+                accessibilityLabel={t('auth.passwordLabel')}
+                selectionColor={Colors.primary}
                 underlineColorAndroid="transparent"
               />
               <TouchableOpacity
-                onPress={() => setShowPassword(!showPassword)}
+                onPress={() => setShowPassword((prev) => !prev)}
+                disabled={loading}
                 style={styles.trailingIcon}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? t('auth.hide') : t('auth.show')}
               >
                 <Ionicons
                   name={showPassword ? 'eye-off-outline' : 'eye-outline'}
@@ -219,6 +273,7 @@ export default function LoginScreen() {
               <Text style={styles.footerText}>{t('auth.noAccount')} </Text>
               <TouchableOpacity
                 onPress={() => {
+                  blurInputs();
                   // With returnTo, replace so that after sign-up the user lands back on checkout cleanly.
                   if (returnTo) {
                     router.replace({ pathname: '/(auth)/register', params: { returnTo } });
@@ -229,6 +284,7 @@ export default function LoginScreen() {
               >
                 <Text style={styles.footerLink}>{t('common.signUp')}</Text>
               </TouchableOpacity>
+            </View>
             </View>
           </View>
         </ScrollView>
@@ -270,7 +326,6 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   logo: {
-    width: width * 0.44,
     height: 52,
     marginBottom: 14,
   },
@@ -296,6 +351,11 @@ const styles = StyleSheet.create({
     paddingTop: 28,
     paddingBottom: 24,
     ...Shadows.large,
+  },
+  formInner: {
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
   },
   dividerRow: {
     flexDirection: 'row',
@@ -339,45 +399,42 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   inputContainer: {
-    position: 'relative',
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#F8FAFC',
     borderWidth: 1.5,
     borderColor: '#E2E8F0',
     borderRadius: 12,
     marginBottom: 18,
     minHeight: 52,
+    paddingLeft: 12,
+    paddingRight: 10,
   },
   inputFocused: {
     borderColor: Colors.primary,
     backgroundColor: '#FFFFFF',
-    ...Shadows.small,
   },
   leadingIcon: {
-    position: 'absolute',
-    left: 14,
-    zIndex: 1,
-    width: 24,
+    width: 28,
+    height: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 6,
+  },
+  trailingIcon: {
+    width: 36,
+    height: 52,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  trailingIcon: {
-    position: 'absolute',
-    right: 12,
-    zIndex: 2,
-    padding: 4,
-  },
   input: {
-    width: '100%',
+    flex: 1,
+    height: 52,
     fontSize: 15,
     color: Colors.text,
-    paddingVertical: Platform.OS === 'android' ? 12 : 14,
-    paddingLeft: 46,
-    paddingRight: 16,
-    minHeight: 52,
-  },
-  inputWithTrailing: {
-    paddingRight: 44,
+    paddingVertical: 0,
+    paddingHorizontal: 4,
+    textAlignVertical: 'center',
   },
   button: {
     borderRadius: 14,
